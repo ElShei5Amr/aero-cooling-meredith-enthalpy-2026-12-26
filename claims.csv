@@ -1,0 +1,24 @@
+text,file,row,column,scale,kind
+cell:Radiator size/1.0:1,data/results.csv,control=thermostat;radiator_size=1.0;limit_C=104,lap_s,,simulated
+cell:Radiator size/1.0:2,data/results.csv,control=aware;radiator_size=1.0,gain_over_thermostat_s,,simulated
+cell:Radiator size/1.0:3,data/results.csv,control=plan;radiator_size=1.0,gain_over_thermostat_s,,simulated
+cell:Radiator size/1.0:4,data/results.csv,control=always shut;radiator_size=1.0,gain_over_thermostat_s,,simulated
+cell:Radiator size/1.2:1,data/results.csv,control=thermostat;radiator_size=1.2;limit_C=104,lap_s,,simulated
+cell:Radiator size/1.2:2,data/results.csv,control=aware;radiator_size=1.2,gain_over_thermostat_s,,simulated
+cell:Radiator size/1.2:3,data/results.csv,control=plan;radiator_size=1.2,gain_over_thermostat_s,,simulated
+cell:Radiator size/1.2:4,data/results.csv,control=always shut;radiator_size=1.2,gain_over_thermostat_s,,simulated
+cell:Radiator size/1.4:1,data/results.csv,control=thermostat;radiator_size=1.4;limit_C=104,lap_s,,simulated
+cell:Radiator size/1.4:2,data/results.csv,control=aware;radiator_size=1.4,gain_over_thermostat_s,,simulated
+cell:Radiator size/1.4:3,data/results.csv,control=plan;radiator_size=1.4,gain_over_thermostat_s,,simulated
+cell:Radiator size/1.4:4,data/results.csv,control=always shut;radiator_size=1.4,gain_over_thermostat_s,,simulated
+107.769 s,data/results.csv,control=thermostat;limit_C=100,lap_s,,simulated
+107.707 s,data/results.csv,control=thermostat;limit_C=108,lap_s,,simulated
+7.3% with,data/results.csv,control=thermostat;radiator_size=1.2;limit_C=104,cooling_share_of_drag_pct,,simulated
+96.034 s,data/first_version_tests.csv,measured=lap time (s);change=the thermostat may run as hot as its rival (97.5 instead of 85 C),ordinary,,simulated
+96.712 s,data/first_version_tests.csv,measured=lap time (s);change=the thermostat may run as hot as its rival (97.5 instead of 85 C),new,,simulated
+102.5 against,data/first_version_tests.csv,measured=hottest coolant (C);change=the thermostat may run as hot as its rival (97.5 instead of 85 C),ordinary,,simulated
+103.1 °C,data/first_version_tests.csv,measured=hottest coolant (C);change=the thermostat may run as hot as its rival (97.5 instead of 85 C),new,,simulated
+0.354 s with,data/results.csv,control=thermostat;radiator_size=1.0 minus control=thermostat;radiator_size=1.2;limit_C=104,lap_s,,simulated
+0.014 s,data/first_version_tests.csv,"measured=lap time (s);change=the thermostat may run as hot as its rival (97.5 instead of 85 C) minus measured=lap time (s);change=the same, and the hot-air thrust is counted once, not twice",difference,,simulated
+0.002 s,data/checks.csv,,gain_2m_s-gain_1m_s,,limit
+97.5 °C,00d204c:matlab/run_virtual_test.m,(T_cool - 97.5),97.5,,input

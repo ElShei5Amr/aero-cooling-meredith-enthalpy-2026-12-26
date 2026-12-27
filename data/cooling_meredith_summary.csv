@@ -1,3 +1,0 @@
-mode,lap_time_s,peak_v_kmh,mean_cooling_drag_kW,mean_meredith_recovery_N,mean_LD,energy_MJ,peak_Tcool_C,peak_Tcore_C
-thermostat_ags,98.5640,341.028,26.935,0.00,3.7215,25.1178,97.48,141.90
-em_act,96.7120,349.639,12.254,1.49,4.2605,24.3897,103.14,148.02

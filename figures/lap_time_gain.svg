@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 258" width="760" height="258" role="img" font-family="system-ui, 'Segoe UI', Roboto, Arial, sans-serif">
+<title>Clever louvre control is worth hundredths of a second, not two seconds</title>
+<rect width="760" height="258" fill="#ffffff"/>
+<text x="20.0" y="30.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Clever louvre control is worth hundredths of a second, not two seconds</text>
+<text x="20.0" y="52.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Lap time gained over a thermostat, 5.8 km lap, radiator size 1.2, simulated</text>
+<text x="288.0" y="102.4" font-size="13" fill="#191919" text-anchor="end" font-weight="400">First version&#x27;s claim</text>
+<path d="M300.0,88 h366.0 q4,0 4,4 v12 q0,4 -4,4 h-366.0 z" fill="#b4b4b4"/>
+<text x="677.0" y="102.4" font-size="13" fill="#191919" text-anchor="start" font-weight="400">1.85 s</text>
+<text x="288.0" y="150.4" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Fair test: reacts to speed and braking</text>
+<path d="M300.0,136.0 h2.5 q2.497300215982733,0 2.497300215982733,2.497300215982733 v15.005399568034534 q0,2.497300215982733 -2.497300215982733,2.497300215982733 h-2.5 z" fill="#257de0"/>
+<text x="312.0" y="150.4" font-size="13" fill="#191919" text-anchor="start" font-weight="400">0.03 s</text>
+<text x="288.0" y="182.4" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Fair test: free choice in 13 parts of the lap</text>
+<path d="M300.0,168.0 h4.8 q4,0 4,4 v12 q0,4 -4,4 h-4.8 z" fill="#257de0"/>
+<text x="315.8" y="182.4" font-size="13" fill="#191919" text-anchor="start" font-weight="400">0.04 s</text>
+<text x="288.0" y="214.4" font-size="13" fill="#191919" text-anchor="end" font-weight="400">Ceiling: louvres shut, overheating ignored</text>
+<path d="M300.0,200.0 h6.8 q4,0 4,4 v12 q0,4 -4,4 h-6.8 z" fill="#00b894"/>
+<text x="317.8" y="214.4" font-size="13" fill="#191919" text-anchor="start" font-weight="400">0.05 s</text>
+<line x1="300.0" y1="82.0" x2="300.0" y2="226.0" stroke="#666666" stroke-width="1.0"/>
+</svg>

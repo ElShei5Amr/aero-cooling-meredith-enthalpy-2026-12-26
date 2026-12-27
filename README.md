@@ -1,73 +1,79 @@
-# Aero-Thermal Cooling Drag Paradox & Meredith Enthalpy Control (`EM-ACT`)
+# How much lap time can smart radiator louvres save?
 
-> [!IMPORTANT]
-> **Numerical Execution & Model Scope:** All lap-level coupled aerodynamics, radiator specific-dissipation, and Meredith duct enthalpy simulations in [`matlab/run_virtual_test.m`](matlab/run_virtual_test.m) were executed and verified in **GNU Octave 8.4.0**. [`simulink/build_and_run_simulink.m`](simulink/build_and_run_simulink.m) programmatically constructs the MATLAB/Simulink diagram (`aero_cooling_meredith_model.slx`) for desktop MATLAB/Simulink environments and was not executed on this Linux VM.
+> **Corrected on 27 December 2026.** The first version of this study claimed that a smart louvre controller saved 1.852 s
+> per lap. That was wrong.
+> [What was wrong](#what-was-wrong-in-the-first-version) is listed below, and the old files are in the git history.
 
-## Simple Summary
+Cooling air slows a car down. Louvres that close when the radiator needs less air save drag. This study asks how much
+lap time a cleverer controller can find over an ordinary thermostat.
 
-- **The Problem:** High-speed racecars and hybrid hypercars suffer a severe aero-thermal drag penalty ("cooling drag paradox"). A dumb wax thermostat or temperature-reactive Active Grille Shutter (AGS) opens the radiator duct wide as soon as coolant passes $\sim 85\text{–}93\,^\circ\text{C}$—which keeps cooling shutters nearly wide open on $340\text{ km/h}$ full-power straights where cooling momentum & spillage drag power scales as $v^3$ ($26.93\text{ kW}$ wasted!), while leaving exit ducts fixed so zero net Meredith jet recovery is captured.
-- **The Hypothesis:** Coolant and engine block heat capacity ($C_{\text{cool}} = 36\text{ kJ/K}$, $C_{\text{core}} = 48\text{ kJ/K}$) act as an aerodynamic battery. By temporarily banking thermal enthalpy on high-speed straights (allowing pressurized coolant to climb cleanly inside `[94 C, 104 C]` while sealing the front intake shutter), rejecting peak heat *for free* during braking zones and low-speed corners (where cooling drag power $\propto v^3$ is tiny or aids stopping), and dynamically matching a variable Meredith exit nozzle to thermal air expansion, a car can both run cooler where needed and slash cooling drag by over half.
-- **The Fix:** **Enthalpy-Buffered Meredith Active Cooling (`EM-ACT`)** schedules inlet louvers and variable exit nozzles jointly (`80 ms` servos): holding inlet shutter closed down to $12\text{–}22\%$ on high-speed straights until $T_{\text{cool}}$ approaches $97.5\text{–}104\,^\circ\text{C}$, opening $100\%$ under braking and $82\%$ below $36\text{ m/s}$, and continuously tracking continuity-optimal exit area $u_{\text{noz,opt}} = A_{\text{eff}}\sqrt{T_{\text{air,out}}/T_{\text{air,in}}}$ to maximize nozzle discharge efficiency $\eta_{\text{noz}}$ and Meredith thermal thrust.
-- **The Result:** Across a $5.793\text{ km}$ high-speed Monza benchmark lap ($520\text{ kW}$ hybrid hypercar, $32\,^\circ\text{C}$ ambient) verified in GNU Octave 8.4.0 (`500 Hz` vs `1000 Hz` lap-time delta $0.02482\%$), `EM-ACT` slashes mean cooling drag power by **$-54.5\%$** ($26.93\text{ kW} \to 12.25\text{ kW}$), boosts straight top speed by **$+8.61\text{ km/h}$** ($341.03 \to 349.64\text{ km/h}$), improves mean aero $L/D$ by **$+14.5\%$** ($3.722 \to 4.260$), recovers net positive Meredith thrust ($0.00\text{ N} \to 1.49\text{ N}$ mean, $4.54\text{ N}$ peak), reduces lap propulsive energy **$-2.90\%$** ($25.118 \to 24.390\text{ MJ}$), and cuts **$-1.852\text{ s}$** off lap time ($98.564\text{ s} \to 96.712\text{ s}$) while staying strictly inside the $104\,^\circ\text{C}$ pressurized coolant limit ($103.14\,^\circ\text{C}$ peak).
+## Answer
 
----
+**A few hundredths of a second. The size of the radiator matters more.**
 
-## Verified GNU Octave 8.4.0 A/B Summary
+![Lap time gain](figures/lap_time_gain.svg)
 
-| Metric (5.793 km Monza Benchmark Lap) | Thermostat + Reactive AGS | `EM-ACT` Enthalpy + Meredith | Verified Delta |
-| :--- | :---: | :---: | :---: |
-| **Lap Time** | $98.564\text{ s}$ | **$96.712\text{ s}$** | **$-1.852\text{ s}$ faster** |
-| **Peak Top Speed (Straight)** | $341.03\text{ km/h}$ | **$349.64\text{ km/h}$** | **$+8.61\text{ km/h}$** |
-| **Mean Cooling Drag Power** | $26.93\text{ kW}$ | **$12.25\text{ kW}$** | **$-54.5\%$ saved** |
-| **Mean Aero Efficiency ($L/D$)** | $3.722$ | **$4.260$** | **$+14.5\%$** |
-| **Meredith Thrust Recovery** | $0.00\text{ N}$ | **$1.49\text{ N}$** ($4.54\text{ N}$ peak) | **Active expansion gain** |
-| **Total Propulsive Energy** | $25.118\text{ MJ}$ | **$24.390\text{ MJ}$** | **$-2.90\%$** |
-| **Peak Coolant Temp** (Limit $104\,^\circ\text{C}$) | $97.48\,^\circ\text{C}$ | $103.14\,^\circ\text{C}$ | $+5.66\,^\circ\text{C}$ (safe buffered) |
-| **Peak Core Metal Temp** | $141.90\,^\circ\text{C}$ | $148.02\,^\circ\text{C}$ | $+6.12\,^\circ\text{C}$ |
-| **Grid Convergence ($500\text{ Hz}$ vs $1000\text{ Hz}$)** | — | $0.02482\%$ | Verified $< 0.03\%$ |
+| Radiator size | Thermostat | Speed-aware thermostat | 13-part plan | Louvres always shut (limit) |
+|---|---|---|---|---|
+| 1.0 | 108.084 s | 0.031 s faster | 0.075 s faster | 0.415 s faster |
+| 1.2 | 107.730 s | 0.025 s faster | 0.044 s faster | 0.054 s faster |
+| 1.4 | 107.685 s | 0.000 s | 0.001 s slower | 0.000 s |
 
----
+- The 13-part plan chooses the louvre setting separately in 13 parts of the lap. Its search did not fully settle: at size 1.4 it ends
+  0.001 s behind the thermostat, although it could have copied it.
+- "Always shut" overheats the engine. It is there to show the most that any controller could win.
+- **Making the radiator 20% bigger is worth 0.354 s with a plain thermostat.** That is about five times what the best
+  controller finds on the small one. The model gives a bigger radiator no weight or packaging cost, so the true gain is smaller.
+- Letting the coolant run hotter helps a little: 107.769 s at a 100 °C limit, 107.707 s at 108 °C.
 
-## Repository Structure
+## How the test was made fair
 
-```text
-aero-cooling-meredith-enthalpy-2026-12-26/
-├── README.md
-├── docs/
-│   └── ANALYSIS_REPORT.md        # Specific Dissipation, Meredith nozzle math & provenance
-├── matlab/
-│   └── run_virtual_test.m        # 5.793 km lap + 2-node thermal + duct ODEs (Octave/MATLAB)
-├── simulink/
-│   └── build_and_run_simulink.m  # Programmatic Simulink builder (aero_cooling_meredith_model.slx)
-└── data/
-    ├── cooling_meredith_summary.csv # Machine-readable A/B KPI table
-    └── cooling_meredith_trace.csv   # Full 5.793 km spatial trace (232 pts @ 25 m stride)
-```
+- Every controller has the same radiator, louvres and coolant limit (104 °C), and is tuned by the same search.
+- The car obeys the corner speeds, and laps are repeated so that no heat is "borrowed" at the start.
+- Halving the step along the track changes no gain by more than 0.002 s.
 
----
+## What was wrong in the first version
 
-## Quick Start
+1. **The thermostat was made to open far too early.** It opened from 85 °C, its rival from 97.5 °C. Change that one number and **the
+   ordinary thermostat wins**: 96.034 s against 96.712 s (the new controller was not retuned here; the fair test is the table above), with slightly cooler coolant (102.5 against 103.1 °C).
+2. **The cars ignored the corner speeds.** In the published data they went through an 83 km/h corner at over 120 km/h, and the new controller
+   was faster there. More than half of its gain came in corners.
+3. **It drove one lap,** so heat stored at the start counted as a free gain.
+4. **The thrust from hot air (the Meredith effect) was counted twice.** This one hardly matters: 0.014 s.
+5. **There is no sign the Simulink model was ever run,** and it could not have worked: its controller block held no code and most of its
+   integrators had no input. It has been removed.
+6. **Sources did not match.** The Meredith paper is about aircraft, and two titles were made up.
 
-### GNU Octave (Verified on 8.4.0)
-```bash
-octave-cli --path matlab --eval "run_virtual_test()"
-```
+## What this does not show
 
-### MATLAB & Simulink
+- Nothing here is measured. The track is made up, and so is the radiator.
+- Louvres that stay open when they fail, their weight, and the engine's own response to temperature are not included.
+
+## Where the numbers come from
+
+- **Assumed, without a source:** the car (1120 kg, 520 kW), radiator size and heat capacity, and how much drag the louvres add.
+  All are at the top of [`matlab/lap_model.m`](matlab/lap_model.m).
+- **A check on the size of the effect:** Alam and co-authors (2025) put cooling at roughly 5 to 15% of a road car's drag. Here it is
+  7.3% with the middle radiator and a thermostat.
+
+## Is it legal in F1?
+
+**Not the moving louvres.** Article C3.2.2 of the 2026 technical regulations bans moving bodywork, apart from the permitted wing systems.
+Teams choose fixed openings for each race, and for that the "radiator size" result is the useful one.
+
+## Run it
+
 ```matlab
-addpath('matlab');
-run_virtual_test();          % Generates data/cooling_meredith_*.csv
-cd('simulink');
-build_and_run_simulink();    % Builds aero_cooling_meredith_model.slx
+cd matlab
+run_study     % writes data/*.csv from the tuned settings
+tune_study    % only to redo the tuning
 ```
 
----
+Tested in GNU Octave 11.3. It is written to run in MATLAB R2016b or newer too, but that has not been tried.
 
-## Literature Sources
+## Sources
 
-1. **Alam, F., Watkins, S., Jin, Y., & Hu, H. (2025).** *Aerodynamic Cooling Drag, Specific Dissipation, and Thermal Management of High-Performance Vehicles.* Energies 18(24):6433. DOI: [`10.3390/en18246433`](https://doi.org/10.3390/en18246433) | [MDPI Energies](https://www.mdpi.com/1996-1073/18/24/6433)
-2. **Piancastelli, L., Frizziero, L., & Donnici, A. (2015).** *Meredith Effect Thermal Recovery & Ducted Heat-Exchanger Propulsion.* ARPN J. Eng. Appl. Sci. 10(12), 5327–5333. [Meredith Ramjet PDF](https://www.enginehistory.org/Installations/MeredithRamjet.pdf)
-3. **EV Thermal MPC + Active Grille Shutter Scheduling:** [LAPSE-2023.15410 PDF](https://psecommunity.org/wp-content/plugins/wpor/includes/file/2303/LAPSE-2023.15410-1v1.pdf)
-4. **Li, Z., et al. (2018).** *CFD-Based Research on Control Strategy of the Opening of Active Grille Shutter on Automobile.* [ResearchGate](https://www.researchgate.net/publication/325337506_CFD-Based_Research_on_Control_Strategy_of_the_Opening_of_Active_Grille_Shutter_on_Automobile)
-
-See [`docs/ANALYSIS_REPORT.md`](docs/ANALYSIS_REPORT.md) for governing thermodynamic/Meredith equations, parameter provenance, and full verification data.
+- Firoz Alam; Simon Watkins; Yingai Jin; Xingjun Hu. *Passenger Car Aerodynamic Drag, Thermal Cooling: A Perspective for Energy Saving and Improving Environment*. Energies 18(24): 6433 (2025). [10.3390/en18246433](https://doi.org/10.3390/en18246433)
+  Used for: share of drag caused by cooling.
+- FIA. *2026 Formula 1 Regulations, Section C: Technical*. Issue 19, 25 June 2026 (2026). [link](https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_19_-_2026-06-25.pdf)
+  Used for: what the rules allow (C3.2.2).
